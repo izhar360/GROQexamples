@@ -1,0 +1,25 @@
+import groq from 'groq';
+
+export const LINK_INTERNAL = groq`
+  _key,
+  _type,
+  title,
+  ...reference-> {
+    "documentType": _type,
+    (_type == "collection") => {
+      "slug": "/collections/" + store.slug.current,
+    },
+    (_type == "blog") => {
+      "slug": "/blog/" + store.slug.current,
+    },
+    (_type == "home") => {
+      "slug": "/",
+    },
+    (_type == "page") => {
+      "slug": "/" + slug.current,
+    },
+    (_type == "product") => {
+      "slug": "/products/" + store.slug.current,
+    },
+  }
+`;
